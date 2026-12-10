@@ -280,7 +280,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 22001428}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 233393613}
+        m_TargetAssemblyTypeName: ControladorMenu, Assembly-CSharp
+        m_MethodName: EscolherAnimal
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: Tartaruga_1
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &22001428
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -818,7 +830,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 133285639}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 233393613}
+        m_TargetAssemblyTypeName: ControladorMenu, Assembly-CSharp
+        m_MethodName: EscolherAnimal
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: Polvo_1
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &133285639
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1225,6 +1249,80 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 50, y: -30, z: 0}
+--- !u!1 &233393612
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 233393614}
+  - component: {fileID: 233393613}
+  m_Layer: 0
+  m_Name: GestorMenu
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &233393613
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 233393612}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 82868fb122e9fac47bf5eae9845fb5e9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ControladorMenu
+  barraProgresso: {fileID: 1581343817}
+  textoBarra: {fileID: 1481123914}
+  botoesAnimais:
+  - idImagemLivro: Cavalo Marinho_1
+    bordaLaranja: {fileID: 1786621827}
+    bordaVerde: {fileID: 403898371}
+  - idImagemLivro: Estrela do Mar_1
+    bordaLaranja: {fileID: 1597529750}
+    bordaVerde: {fileID: 1612396817}
+  - idImagemLivro: Gaivota_1
+    bordaLaranja: {fileID: 1256165485}
+    bordaVerde: {fileID: 1289628750}
+  - idImagemLivro: Tartaruga_1
+    bordaLaranja: {fileID: 163797869}
+    bordaVerde: {fileID: 1194016648}
+  - idImagemLivro: Golfinho_1
+    bordaLaranja: {fileID: 1413066935}
+    bordaVerde: {fileID: 1274819964}
+  - idImagemLivro: Peixe_1
+    bordaLaranja: {fileID: 1076997331}
+    bordaVerde: {fileID: 1500500833}
+  - idImagemLivro: Pinguim_1
+    bordaLaranja: {fileID: 1007553452}
+    bordaVerde: {fileID: 1861364103}
+  - idImagemLivro: Polvo_1
+    bordaLaranja: {fileID: 1550655507}
+    bordaVerde: {fileID: 707034312}
+  - idImagemLivro: "Tubar\xE3o_1"
+    bordaLaranja: {fileID: 885235147}
+    bordaVerde: {fileID: 1290415157}
+--- !u!4 &233393614
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 233393612}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 708.656, y: 923.43365, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &249209777
 GameObject:
   m_ObjectHideFlags: 0
@@ -1767,7 +1865,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 532580447}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 233393613}
+        m_TargetAssemblyTypeName: ControladorMenu, Assembly-CSharp
+        m_MethodName: EscolherAnimal
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: Gaivota_1
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &532580447
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2198,7 +2308,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 728759404}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 233393613}
+        m_TargetAssemblyTypeName: ControladorMenu, Assembly-CSharp
+        m_MethodName: EscolherAnimal
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: Peixe_1
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &728759404
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2926,7 +3048,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 943960512}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 233393613}
+        m_TargetAssemblyTypeName: ControladorMenu, Assembly-CSharp
+        m_MethodName: EscolherAnimal
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: Pinguim_1
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &943960512
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4395,7 +4529,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1378365422}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 233393613}
+        m_TargetAssemblyTypeName: ControladorMenu, Assembly-CSharp
+        m_MethodName: EscolherAnimal
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: Estrela do Mar_1
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1378365422
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5625,7 +5771,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1591362997}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 233393613}
+        m_TargetAssemblyTypeName: ControladorMenu, Assembly-CSharp
+        m_MethodName: EscolherAnimal
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: "Tubar\xE3o_1"
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1591362997
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5825,7 +5983,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1600270094}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 233393613}
+        m_TargetAssemblyTypeName: ControladorMenu, Assembly-CSharp
+        m_MethodName: EscolherAnimal
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: Cavalo Marinho_1
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1600270094
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6822,7 +6992,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1972991133}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 233393613}
+        m_TargetAssemblyTypeName: ControladorMenu, Assembly-CSharp
+        m_MethodName: EscolherAnimal
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: Golfinho_1
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1972991133
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7367,3 +7549,4 @@ SceneRoots:
   - {fileID: 203844589}
   - {fileID: 1067600750}
   - {fileID: 1686572026}
+  - {fileID: 233393614}
