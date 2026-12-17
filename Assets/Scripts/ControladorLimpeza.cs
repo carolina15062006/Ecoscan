@@ -32,6 +32,7 @@ public class ControladorLimpeza : MonoBehaviour
     private FichaAnimal fichaAtual;
     private int totalObjetosPoluicao = 0;
     private int objetosLimpos = 0;
+    private bool poluicaoAtivada = false;
 
     void Start()
     {
@@ -55,6 +56,15 @@ public class ControladorLimpeza : MonoBehaviour
         }
     }
 
+    void Update()
+    {
+        // Enquanto não encontrar o lixo do animal criado pelo AR, continua a procurar
+        if (!poluicaoAtivada)
+        {
+            ProcurarEAtivarPoluicao();
+        }
+    }
+
     void ConfigurarEcraAnimal()
     {
         if (imagemAnimalNoEcra != null && fichaAtual.spriteAnimalLimpo != null)
@@ -71,19 +81,36 @@ public class ControladorLimpeza : MonoBehaviour
         if (botaoEscova != null) botaoEscova.interactable = fichaAtual.usaEscova;
         if (botaoAspirador != null) botaoAspirador.interactable = fichaAtual.usaAspirador;
 
-        // Procura todos os objetos de poluição na cena (mesmo desativados) e ativa-os
-        ObjetoPoluicao[] lixos = FindObjectsByType<ObjetoPoluicao>(FindObjectsInactive.Include, FindObjectsSortMode.None);
-        foreach (var lixo in lixos)
-        {
-            if (lixo.transform.parent != null)
-            {
-                lixo.transform.parent.gameObject.SetActive(true);
-            }
-            lixo.gameObject.SetActive(true);
-        }
+        ProcurarEAtivarPoluicao();
+    }
 
-        totalObjetosPoluicao = lixos.Length;
-        AtualizarBarra();
+    public void ProcurarEAtivarPoluicao()
+    {
+        // Procura todos os objetos de poluição na cena (mesmo desativados)
+        ObjetoPoluicao[] lixos = FindObjectsByType<ObjetoPoluicao>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+
+        if (lixos.Length > 0)
+        {
+            foreach (var lixo in lixos)
+            {
+                if (lixo.transform.parent != null)
+                {
+                    lixo.transform.parent.gameObject.SetActive(true);
+                }
+                lixo.gameObject.SetActive(true);
+            }
+
+            totalObjetosPoluicao = lixos.Length;
+            objetosLimpos = 0;
+            poluicaoAtivada = true;
+            AtualizarBarra();
+        }
+        else
+        {
+            // Se ainda não apareceu o animal, mantém a barra a 0%
+            if (barraProgressoLimpeza != null) barraProgressoLimpeza.value = 0f;
+            if (textoPercentagem != null) textoPercentagem.text = "0%";
+        }
     }
 
     // Ligar a cada um dos 5 botões de ferramentas (escrevendo: Pinca, Esponja, Tesoura, Escova ou Aspirador)
@@ -104,7 +131,7 @@ public class ControladorLimpeza : MonoBehaviour
             textoFactoSabiasQue.text = fichaAtual.factosSabiasQue[indice];
         }
 
-        if (objetosLimpos >= totalObjetosPoluicao)
+        if (totalObjetosPoluicao > 0 && objetosLimpos >= totalObjetosPoluicao)
         {
             ConcluirSalvamento();
         }
@@ -112,20 +139,18 @@ public class ControladorLimpeza : MonoBehaviour
 
     void AtualizarBarra()
     {
-        float percentagem = (totalObjetosPoluicao > 0) ? (float)objetosLimpos / totalObjetosPoluicao : 1f;
+        float percentagem = (totalObjetosPoluicao > 0) ? (float)objetosLimpos / totalObjetosPoluicao : 0f;
         if (barraProgressoLimpeza != null) barraProgressoLimpeza.value = percentagem;
         if (textoPercentagem != null) textoPercentagem.text = Mathf.RoundToInt(percentagem * 100f) + "%";
     }
 
     public void FerramentaErrada()
     {
-        // Aqui pode ser ligada a animação do animal a abanar a cabeça
         Debug.Log("Ferramenta errada para este lixo!");
     }
 
     void ConcluirSalvamento()
     {
-        // Guarda no telemóvel que este animal já está salvo
         PlayerPrefs.SetInt("Salvo_" + fichaAtual.idImagemLivro, 1);
         PlayerPrefs.Save();
 
