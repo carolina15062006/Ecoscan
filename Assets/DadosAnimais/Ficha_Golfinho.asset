@@ -22,7 +22,7 @@ MonoBehaviour:
   - Cada golfinho tem um assobio especial, como se fosse o seu nome.
   - Redes de pesca perdidas no mar chamam-se "redes fantasma" e continuam a apanhar animais durante anos.
   dicaAjudar: "Na praia, apanha fios e redes que encontres e p\xF5e-nos no lixo."
-  usaPinca: 1
+  usaPinca: 0
   usaEsponja: 0
   usaTesoura: 1
   usaEscova: 0

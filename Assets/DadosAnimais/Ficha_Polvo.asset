@@ -25,5 +25,5 @@ MonoBehaviour:
   usaPinca: 1
   usaEsponja: 0
   usaTesoura: 0
-  usaEscova: 1
+  usaEscova: 0
   usaAspirador: 0

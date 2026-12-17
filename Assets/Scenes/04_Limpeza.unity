@@ -200,7 +200,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 135691}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 2103218891}
+        m_TargetAssemblyTypeName: ControladorLimpeza, Assembly-CSharp
+        m_MethodName: VoltarAoMapa
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &135691
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -703,7 +715,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 135400947}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 2103218891}
+        m_TargetAssemblyTypeName: ControladorLimpeza, Assembly-CSharp
+        m_MethodName: SelecionarFerramenta
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: Pinca
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &135400947
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1199,7 +1223,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 323028702}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 2103218891}
+        m_TargetAssemblyTypeName: ControladorLimpeza, Assembly-CSharp
+        m_MethodName: SelecionarFerramenta
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: Escova
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &323028702
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1466,6 +1502,7 @@ GameObject:
   - component: {fileID: 354569041}
   - component: {fileID: 354569040}
   - component: {fileID: 354569039}
+  - component: {fileID: 354569045}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -1731,6 +1768,22 @@ Camera:
   m_OcclusionCulling: 1
   m_StereoConvergence: 10
   m_StereoSeparation: 0.022
+--- !u!114 &354569045
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 354569037}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 56666c5a40171f54783dd416a44f42bf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.EventSystems.Physics2DRaycaster
+  m_EventMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_MaxRayIntersections: 0
 --- !u!1 &357517010
 GameObject:
   m_ObjectHideFlags: 0
@@ -2304,9 +2357,9 @@ MonoBehaviour:
   - nomeDaImagemNoLivro: "Tubar\xE3o_1"
     nomeBonito: "Tubar\xE3o-baleia"
     prefabDoAnimal: {fileID: 3170275102670298442, guid: a1d2c305d60ec3441803b688bb8f2956, type: 3}
-  textoInstrucao: {fileID: 0}
-  botaoAtivarEcoScan: {fileID: 0}
-  painelProcurar: {fileID: 0}
+  textoInstrucao: {fileID: 1265138987}
+  botaoAtivarEcoScan: {fileID: 960719256}
+  painelProcurar: {fileID: 10238174}
   bolhasFundoMar: {fileID: 0}
   ponto1: {fileID: 0}
   ponto2: {fileID: 0}
@@ -2444,7 +2497,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 682510360}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 2103218891}
+        m_TargetAssemblyTypeName: ControladorLimpeza, Assembly-CSharp
+        m_MethodName: SelecionarFerramenta
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: Esponja
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &682510360
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3161,7 +3226,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1065786730}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 2103218891}
+        m_TargetAssemblyTypeName: ControladorLimpeza, Assembly-CSharp
+        m_MethodName: SelecionarFerramenta
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: Tesoura
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1065786730
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4285,7 +4362,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
+      - m_Target: {fileID: 660064585}
         m_TargetAssemblyTypeName: GestorDePaginas, Assembly-CSharp
         m_MethodName: VoltarAoMenu
         m_Mode: 1
@@ -4962,7 +5039,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1961122199}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 2103218891}
+        m_TargetAssemblyTypeName: ControladorLimpeza, Assembly-CSharp
+        m_MethodName: SelecionarFerramenta
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: Asprador
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1961122199
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5356,6 +5445,72 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2004216078}
   m_CullTransparentMesh: 1
+--- !u!1 &2103218890
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2103218892}
+  - component: {fileID: 2103218891}
+  m_Layer: 0
+  m_Name: ControladorLimpeza
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &2103218891
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2103218890}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27ac5ed35f00e984b91116ede0d40d68, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ControladorLimpeza
+  todasAsFichas:
+  - {fileID: 11400000, guid: 3f5602de429c37e40a883e4bf128d68e, type: 2}
+  - {fileID: 11400000, guid: 00aef1a3b2f0a244cbbab9332036dc33, type: 2}
+  - {fileID: 11400000, guid: 8933a3851571ad441aa3223eb205183e, type: 2}
+  - {fileID: 11400000, guid: 594a4da91a013eb4a93d33f8f3338c25, type: 2}
+  - {fileID: 11400000, guid: d6e3fbb8dca89a44f9559a921b8ebf86, type: 2}
+  - {fileID: 11400000, guid: 14e39373fa478bc4c94b08ff6fde5d0f, type: 2}
+  - {fileID: 11400000, guid: 583e33b8038c6474e8eb56f5260a8d3f, type: 2}
+  - {fileID: 11400000, guid: eb780e8316ed8664fab8ae2c0ab4c208, type: 2}
+  - {fileID: 11400000, guid: 955c942f7846dd041a6c5fe2c2bf7bb4, type: 2}
+  imagemAnimalNoEcra: {fileID: 1655095179}
+  barraProgressoLimpeza: {fileID: 1200248122}
+  textoPercentagem: {fileID: 2004216080}
+  textoFactoSabiasQue: {fileID: 878977124}
+  botaoPinca: {fileID: 135400946}
+  botaoEsponja: {fileID: 682510359}
+  botaoTesoura: {fileID: 1065786729}
+  botaoEscova: {fileID: 323028701}
+  botaoAspirador: {fileID: 1961122198}
+  painelAnimalSalvo: {fileID: 383752673}
+  textoDicaAjudar: {fileID: 353807573}
+  ferramentaSelecionada: 
+--- !u!4 &2103218892
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2103218890}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 312.326, y: 744.63745, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -5365,3 +5520,4 @@ SceneRoots:
   - {fileID: 687217155}
   - {fileID: 1467161099}
   - {fileID: 1539230326}
+  - {fileID: 2103218892}
