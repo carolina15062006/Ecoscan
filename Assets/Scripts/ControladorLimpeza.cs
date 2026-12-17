@@ -71,8 +71,17 @@ public class ControladorLimpeza : MonoBehaviour
         if (botaoEscova != null) botaoEscova.interactable = fichaAtual.usaEscova;
         if (botaoAspirador != null) botaoAspirador.interactable = fichaAtual.usaAspirador;
 
-        // Conta quantos objetos de poluição existem ativos na cena
-        ObjetoPoluicao[] lixos = FindObjectsByType<ObjetoPoluicao>(FindObjectsSortMode.None);
+        // Procura todos os objetos de poluição na cena (mesmo desativados) e ativa-os
+        ObjetoPoluicao[] lixos = FindObjectsByType<ObjetoPoluicao>(FindObjectsInactive.Include, FindObjectsSortMode.None);
+        foreach (var lixo in lixos)
+        {
+            if (lixo.transform.parent != null)
+            {
+                lixo.transform.parent.gameObject.SetActive(true);
+            }
+            lixo.gameObject.SetActive(true);
+        }
+
         totalObjetosPoluicao = lixos.Length;
         AtualizarBarra();
     }
