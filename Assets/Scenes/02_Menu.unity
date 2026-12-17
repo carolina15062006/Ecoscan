@@ -1410,6 +1410,7 @@ GameObject:
   - component: {fileID: 403170613}
   - component: {fileID: 403170612}
   - component: {fileID: 403170611}
+  - component: {fileID: 403170614}
   m_Layer: 5
   m_Name: Button
   m_TagString: Untagged
@@ -1480,9 +1481,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 233393612}
-        m_TargetAssemblyTypeName: GestorDePaginas, Assembly-CSharp
-        m_MethodName: 
+      - m_Target: {fileID: 403170614}
+        m_TargetAssemblyTypeName: IrParaAbertura, Assembly-CSharp
+        m_MethodName: VoltarParaAbertura
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -1530,6 +1531,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 403170609}
   m_CullTransparentMesh: 1
+--- !u!114 &403170614
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 403170609}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a84c3b8919145d64abe95ae1f8dc8ced, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::IrParaAbertura
 --- !u!1 &403898371 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 7851060534951401308, guid: 49d8e27604bca49389cb3c6d03dcbcfc, type: 3}
