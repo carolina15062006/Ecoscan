@@ -129,11 +129,26 @@ public class ControladorLimpeza : MonoBehaviour
     void DestacarBotao(Button btn, bool selecionado)
     {
         if (btn == null) return;
-        // Se selecionado, fica ligeiramente maior e com azul escuro; senão volta ao normal
-        btn.transform.localScale = selecionado ? Vector3.one * 1.15f : Vector3.one;
+
+        // Mantém a cor original da imagem da ferramenta limpa e aplica contorno azul à volta do botão
         if (btn.image != null && btn.interactable)
         {
-            btn.image.color = selecionado ? new Color(0.10f, 0.35f, 0.70f, 1f) : Color.white;
+            btn.image.color = Color.white;
+        }
+
+        Outline contorno = btn.GetComponent<Outline>();
+        if (selecionado && btn.interactable)
+        {
+            if (contorno == null)
+                contorno = btn.gameObject.AddComponent<Outline>();
+
+            contorno.enabled = true;
+            contorno.effectColor = new Color(0.10f, 0.35f, 0.75f, 1f);
+            contorno.effectDistance = new Vector2(5f, -5f);
+        }
+        else if (contorno != null)
+        {
+            contorno.enabled = false;
         }
     }
 
