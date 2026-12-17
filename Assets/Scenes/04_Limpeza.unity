@@ -5618,7 +5618,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 583e33b8038c6474e8eb56f5260a8d3f, type: 2}
   - {fileID: 11400000, guid: eb780e8316ed8664fab8ae2c0ab4c208, type: 2}
   - {fileID: 11400000, guid: 955c942f7846dd041a6c5fe2c2bf7bb4, type: 2}
-  imagemAnimalNoEcra: {fileID: 1655095179}
+  imagemAnimalNoEcra: {fileID: 0}
   barraProgressoLimpeza: {fileID: 1200248122}
   textoPercentagem: {fileID: 2004216080}
   textoFactoSabiasQue: {fileID: 878977124}
