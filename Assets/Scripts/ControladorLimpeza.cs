@@ -58,7 +58,6 @@ public class ControladorLimpeza : MonoBehaviour
 
     void Update()
     {
-        // Enquanto não encontrar o lixo do animal criado pelo AR, continua a procurar
         if (!poluicaoAtivada)
         {
             ProcurarEAtivarPoluicao();
@@ -70,23 +69,21 @@ public class ControladorLimpeza : MonoBehaviour
         if (imagemAnimalNoEcra != null && fichaAtual.spriteAnimalLimpo != null)
             imagemAnimalNoEcra.sprite = fichaAtual.spriteAnimalLimpo;
 
-        // Mostra o primeiro facto "Sabias que..."
         if (textoFactoSabiasQue != null && fichaAtual.factosSabiasQue.Length > 0)
             textoFactoSabiasQue.text = fichaAtual.factosSabiasQue[0];
 
-        // Ativa apenas as ferramentas que servem para este animal
         if (botaoPinca != null) botaoPinca.interactable = fichaAtual.usaPinca;
         if (botaoEsponja != null) botaoEsponja.interactable = fichaAtual.usaEsponja;
         if (botaoTesoura != null) botaoTesoura.interactable = fichaAtual.usaTesoura;
         if (botaoEscova != null) botaoEscova.interactable = fichaAtual.usaEscova;
         if (botaoAspirador != null) botaoAspirador.interactable = fichaAtual.usaAspirador;
 
+        AtualizarVisualBotoes();
         ProcurarEAtivarPoluicao();
     }
 
     public void ProcurarEAtivarPoluicao()
     {
-        // Procura todos os objetos de poluição na cena (mesmo desativados)
         ObjetoPoluicao[] lixos = FindObjectsByType<ObjetoPoluicao>(FindObjectsInactive.Include, FindObjectsSortMode.None);
 
         if (lixos.Length > 0)
@@ -107,16 +104,37 @@ public class ControladorLimpeza : MonoBehaviour
         }
         else
         {
-            // Se ainda não apareceu o animal, mantém a barra a 0%
             if (barraProgressoLimpeza != null) barraProgressoLimpeza.value = 0f;
             if (textoPercentagem != null) textoPercentagem.text = "0%";
         }
     }
 
-    // Ligar a cada um dos 5 botões de ferramentas (escrevendo: Pinca, Esponja, Tesoura, Escova ou Aspirador)
+    // Ligar a cada um dos 5 botões de ferramentas: Pinca, Esponja, Tesoura, Escova ou Aspirador
     public void SelecionarFerramenta(string nomeFerramenta)
     {
         ferramentaSelecionada = nomeFerramenta;
+        AtualizarVisualBotoes();
+    }
+
+    void AtualizarVisualBotoes()
+    {
+        string sel = ferramentaSelecionada.Trim().ToLower();
+        DestacarBotao(botaoPinca, sel == "pinca");
+        DestacarBotao(botaoEsponja, sel == "esponja");
+        DestacarBotao(botaoTesoura, sel == "tesoura");
+        DestacarBotao(botaoEscova, sel == "escova");
+        DestacarBotao(botaoAspirador, sel == "aspirador");
+    }
+
+    void DestacarBotao(Button btn, bool selecionado)
+    {
+        if (btn == null) return;
+        // Se selecionado, fica ligeiramente maior e com azul escuro; senão volta ao normal
+        btn.transform.localScale = selecionado ? Vector3.one * 1.15f : Vector3.one;
+        if (btn.image != null && btn.interactable)
+        {
+            btn.image.color = selecionado ? new Color(0.10f, 0.35f, 0.70f, 1f) : Color.white;
+        }
     }
 
     public void RegistarObjetoLimpo()
@@ -124,7 +142,6 @@ public class ControladorLimpeza : MonoBehaviour
         objetosLimpos++;
         AtualizarBarra();
 
-        // Muda para o facto "Sabias que..." seguinte a cada limpeza
         if (textoFactoSabiasQue != null && fichaAtual.factosSabiasQue.Length > 0)
         {
             int indice = Mathf.Clamp(objetosLimpos, 0, fichaAtual.factosSabiasQue.Length - 1);
@@ -146,7 +163,7 @@ public class ControladorLimpeza : MonoBehaviour
 
     public void FerramentaErrada()
     {
-        Debug.Log("Ferramenta errada para este lixo!");
+        Debug.Log("Ferramenta errada! Selecionada: " + ferramentaSelecionada);
     }
 
     void ConcluirSalvamento()
@@ -161,7 +178,6 @@ public class ControladorLimpeza : MonoBehaviour
             painelAnimalSalvo.SetActive(true);
     }
 
-    // Ligar ao botão "Voltar ao mapa"
     public void VoltarAoMapa()
     {
         SceneManager.LoadScene("02_Menu");
