@@ -12,6 +12,8 @@ public class ControladorLimpeza : MonoBehaviour
     [Header("Interface do Topo e Animal")]
     public Image imagemAnimalNoEcra;
     public Slider barraProgressoLimpeza;
+    public Image imagemPreenchimentoBarra;
+    public RectTransform iconeRadar;
     public TextMeshProUGUI textoPercentagem;
     public TextMeshProUGUI textoFactoSabiasQue;
 
@@ -32,6 +34,7 @@ public class ControladorLimpeza : MonoBehaviour
     private FichaAnimal fichaAtual;
     private int totalObjetosPoluicao = 0;
     private int objetosLimpos = 0;
+    private float progressoParcialAcumulado = 0f;
     private bool poluicaoAtivada = false;
 
     void Start()
@@ -39,16 +42,22 @@ public class ControladorLimpeza : MonoBehaviour
         if (painelAnimalSalvo != null)
             painelAnimalSalvo.SetActive(false);
 
+        if (todasAsFichas == null || todasAsFichas.Count == 0)
+            return;
+
         string idAnimal = PlayerPrefs.GetString("AnimalAtual", todasAsFichas[0].idImagemLivro);
 
         foreach (var ficha in todasAsFichas)
         {
-            if (ficha.idImagemLivro == idAnimal)
+            if (ficha != null && ficha.idImagemLivro == idAnimal)
             {
                 fichaAtual = ficha;
                 break;
             }
         }
+
+        if (fichaAtual == null)
+            fichaAtual = todasAsFichas[0];
 
         if (fichaAtual != null)
         {
@@ -69,7 +78,7 @@ public class ControladorLimpeza : MonoBehaviour
         if (imagemAnimalNoEcra != null && fichaAtual.spriteAnimalLimpo != null)
             imagemAnimalNoEcra.sprite = fichaAtual.spriteAnimalLimpo;
 
-        if (textoFactoSabiasQue != null && fichaAtual.factosSabiasQue.Length > 0)
+        if (textoFactoSabiasQue != null && fichaAtual.factosSabiasQue != null && fichaAtual.factosSabiasQue.Length > 0)
             textoFactoSabiasQue.text = fichaAtual.factosSabiasQue[0];
 
         if (botaoPinca != null) botaoPinca.interactable = fichaAtual.usaPinca;
@@ -99,6 +108,7 @@ public class ControladorLimpeza : MonoBehaviour
 
             totalObjetosPoluicao = lixos.Length;
             objetosLimpos = 0;
+            progressoParcialAcumulado = 0f;
             poluicaoAtivada = true;
             AtualizarBarra();
         }
@@ -106,6 +116,7 @@ public class ControladorLimpeza : MonoBehaviour
         {
             if (barraProgressoLimpeza != null) barraProgressoLimpeza.value = 0f;
             if (textoPercentagem != null) textoPercentagem.text = "0%";
+            AtualizarBarra();
         }
     }
 
@@ -130,7 +141,6 @@ public class ControladorLimpeza : MonoBehaviour
     {
         if (btn == null) return;
 
-        // Mantém a cor original da imagem da ferramenta limpa e aplica contorno azul à volta do botão
         if (btn.image != null && btn.interactable)
         {
             btn.image.color = Color.white;
@@ -152,12 +162,26 @@ public class ControladorLimpeza : MonoBehaviour
         }
     }
 
+    public void AtualizarProgressoParcial(float fracaoDoObjeto)
+    {
+        if (totalObjetosPoluicao <= 0) return;
+
+        progressoParcialAcumulado = Mathf.Clamp(
+            progressoParcialAcumulado + (fracaoDoObjeto / totalObjetosPoluicao),
+            0f,
+            1f
+        );
+        AtualizarBarra();
+    }
+
     public void RegistarObjetoLimpo()
     {
         objetosLimpos++;
+        float minimoPorObjetos = (totalObjetosPoluicao > 0) ? (float)objetosLimpos / totalObjetosPoluicao : 0f;
+        progressoParcialAcumulado = Mathf.Clamp(Mathf.Max(progressoParcialAcumulado, minimoPorObjetos), 0f, 1f);
         AtualizarBarra();
 
-        if (textoFactoSabiasQue != null && fichaAtual.factosSabiasQue.Length > 0)
+        if (textoFactoSabiasQue != null && fichaAtual != null && fichaAtual.factosSabiasQue != null && fichaAtual.factosSabiasQue.Length > 0)
         {
             int indice = Mathf.Clamp(objetosLimpos, 0, fichaAtual.factosSabiasQue.Length - 1);
             textoFactoSabiasQue.text = fichaAtual.factosSabiasQue[indice];
@@ -171,9 +195,44 @@ public class ControladorLimpeza : MonoBehaviour
 
     void AtualizarBarra()
     {
-        float percentagem = (totalObjetosPoluicao > 0) ? (float)objetosLimpos / totalObjetosPoluicao : 0f;
-        if (barraProgressoLimpeza != null) barraProgressoLimpeza.value = percentagem;
-        if (textoPercentagem != null) textoPercentagem.text = Mathf.RoundToInt(percentagem * 100f) + "%";
+        float percentagem = (totalObjetosPoluicao > 0)
+            ? Mathf.Clamp01(Mathf.Max(progressoParcialAcumulado, (float)objetosLimpos / totalObjetosPoluicao))
+            : 0f;
+
+        if (barraProgressoLimpeza != null)
+            barraProgressoLimpeza.value = percentagem;
+
+        if (textoPercentagem != null)
+            textoPercentagem.text = Mathf.RoundToInt(percentagem * 100f) + "%";
+
+        // Muda a cor da barra de laranja/amarelo para verde conforme limpa
+        Image alvoCor = imagemPreenchimentoBarra;
+        if (alvoCor == null && barraProgressoLimpeza != null && barraProgressoLimpeza.fillRect != null)
+            alvoCor = barraProgressoLimpeza.fillRect.GetComponent<Image>();
+
+        if (alvoCor != null)
+        {
+            Color corInicial = new Color(1f, 0.55f, 0.15f, 1f);
+            Color corFinal = new Color(0.15f, 0.85f, 0.45f, 1f);
+            alvoCor.color = Color.Lerp(corInicial, corFinal, percentagem);
+        }
+
+        // Faz o ícone andar ao longo da largura da barra
+        if (iconeRadar != null && barraProgressoLimpeza != null)
+        {
+            RectTransform areaBarra = barraProgressoLimpeza.fillRect != null && barraProgressoLimpeza.fillRect.parent != null
+                ? barraProgressoLimpeza.fillRect.parent.GetComponent<RectTransform>()
+                : barraProgressoLimpeza.GetComponent<RectTransform>();
+
+            if (areaBarra != null)
+            {
+                float largura = areaBarra.rect.width;
+                float xLocal = Mathf.Lerp(-largura * 0.5f, largura * 0.5f, percentagem);
+                Vector3 pos = iconeRadar.localPosition;
+                pos.x = xLocal;
+                iconeRadar.localPosition = pos;
+            }
+        }
     }
 
     public void FerramentaErrada()
@@ -183,11 +242,14 @@ public class ControladorLimpeza : MonoBehaviour
 
     void ConcluirSalvamento()
     {
-        PlayerPrefs.SetInt("Salvo_" + fichaAtual.idImagemLivro, 1);
-        PlayerPrefs.Save();
+        if (fichaAtual != null)
+        {
+            PlayerPrefs.SetInt("Salvo_" + fichaAtual.idImagemLivro, 1);
+            PlayerPrefs.Save();
 
-        if (textoDicaAjudar != null)
-            textoDicaAjudar.text = fichaAtual.dicaAjudar;
+            if (textoDicaAjudar != null)
+                textoDicaAjudar.text = fichaAtual.dicaAjudar;
+        }
 
         if (painelAnimalSalvo != null)
             painelAnimalSalvo.SetActive(true);

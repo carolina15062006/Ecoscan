@@ -108,6 +108,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ObjetoPoluicao
   ferramentaNecessaria: Escova
   passosParaLimpar: 3
+  raioExtraEmMetros: 0.22
+  cooldownEntrePassos: 0.12
 --- !u!61 &6083409180915956570
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -434,3 +436,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ObjetoPoluicao
   ferramentaNecessaria: Esponja
   passosParaLimpar: 3
+  raioExtraEmMetros: 0.22
+  cooldownEntrePassos: 0.12

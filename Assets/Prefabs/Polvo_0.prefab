@@ -108,6 +108,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ObjetoPoluicao
   ferramentaNecessaria: Pinca
   passosParaLimpar: 3
+  raioExtraEmMetros: 0.22
+  cooldownEntrePassos: 0.12
 --- !u!61 &5879169378069885468
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -355,6 +357,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ObjetoPoluicao
   ferramentaNecessaria: Pinca
   passosParaLimpar: 3
+  raioExtraEmMetros: 0.22
+  cooldownEntrePassos: 0.12
 --- !u!61 &7354208272522980400
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -544,6 +548,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ObjetoPoluicao
   ferramentaNecessaria: Pinca
   passosParaLimpar: 3
+  raioExtraEmMetros: 0.22
+  cooldownEntrePassos: 0.12
 --- !u!61 &1240144944961124799
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -698,6 +704,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ObjetoPoluicao
   ferramentaNecessaria: Pinca
   passosParaLimpar: 3
+  raioExtraEmMetros: 0.22
+  cooldownEntrePassos: 0.12
 --- !u!61 &4753918802573142237
 BoxCollider2D:
   m_ObjectHideFlags: 0
